@@ -456,6 +456,10 @@ libbitcoin_wallet_tool_a_SOURCES = \
 # crypto primitives library
 crypto_libbitcoin_crypto_base_a_CPPFLAGS = $(AM_CPPFLAGS)
 crypto_libbitcoin_crypto_base_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+# The sph hash code in crypto/Lyra2RE type-puns through the sph_*_aligned
+# helpers; GCC 15 at -O2 miscompiles bmw.c under strict aliasing, breaking
+# Lyra2REv2/v3.
+crypto_libbitcoin_crypto_base_a_CFLAGS = $(AM_CFLAGS) -fno-strict-aliasing
 crypto_libbitcoin_crypto_base_a_SOURCES = \
   crypto/aes.cpp \
   crypto/aes.h \
